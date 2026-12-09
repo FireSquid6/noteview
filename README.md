@@ -45,6 +45,8 @@ nix profile install github:FireSquid6/noteview#mdserve
 
 These packages use the upstream release binaries: `noteview` v2.1.1 (with Chromium for PDF export) and `mdserve` v1.0.0 (the original server CLI). Build both from a checkout with `nix build --no-link .#noteview .#mdserve`.
 
+The v2.1.1 binary is missing assets needed for static site export. For that command, build from source below until a release includes the embedded-assets fix.
+
 ### Build from source
 
 Requires [bun](https://bun.sh):
