@@ -2,14 +2,20 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
-  outputs = { self, nixpkgs }: 
-  let 
-    pkgs = nixpkgs.legacyPackages.x86_64-linux; 
-  in { 
-    devShells.x86_64-linux.default = pkgs.mkShell {
+  outputs = { nixpkgs, ... }:
+  let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+  in {
+    packages.${system} = {
+      noteview = pkgs.callPackage ./nix/noteview.nix { };
+      mdserve = pkgs.callPackage ./nix/mdserve.nix { };
+    };
+
+    devShells.${system}.default = pkgs.mkShell {
       buildInputs = with pkgs; [
         bun
-        nodejs_20
+        nodejs
         flyctl
         libgcc
       ];

@@ -35,6 +35,16 @@ export PATH="$PATH:$HOME/.local/bin"
 
 Fish users: `fish_add_path ~/.local/bin`
 
+### Nix (x86_64 Linux)
+
+```bash
+nix profile install github:FireSquid6/noteview#noteview
+# Or install the legacy CLI:
+nix profile install github:FireSquid6/noteview#mdserve
+```
+
+These packages use the upstream release binaries: `noteview` v2.1.1 (with Chromium for PDF export) and `mdserve` v1.0.0 (the original server CLI). Build both from a checkout with `nix build --no-link .#noteview .#mdserve`.
+
 ### Build from source
 
 Requires [bun](https://bun.sh):
