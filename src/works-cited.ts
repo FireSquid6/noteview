@@ -37,6 +37,7 @@ const scalarFields = new Set([
   "edition",
   "genre",
   "issue",
+  "number",
   "page",
   "publisher",
   "publisher-place",

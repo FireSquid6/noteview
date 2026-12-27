@@ -161,12 +161,18 @@ Add a `<workscited>` block to render an alphabetized MLA works cited section in 
     date-parts:
       - [2010]
   URL: https://www.jstor.org/stable/41403188
+- id: jlarc-data-centers
+  type: report
+  title: Data Centers in Virginia
+  number: "598"
 </workscited>
 ```
 
 Each entry requires a unique `id`, a `type`, and a `title`. Supported types are `book`, `chapter`, `article-journal`, `article-magazine`, `article-newspaper`, `webpage`, `report`, `motion_picture`, and `thesis`.
 
-Optional scalar fields are `container-title`, `publisher`, `publisher-place`, `edition`, `volume`, `issue`, `page`, `URL`, `DOI`, `title-short`, and `genre`. The `author`, `editor`, and `translator` fields contain lists of names. Personal names use `family` and optional `given`, `suffix`, and particle fields; organizations use `literal`:
+Optional scalar fields are `container-title`, `publisher`, `publisher-place`, `edition`, `volume`, `issue`, `number`, `page`, `URL`, `DOI`, `title-short`, and `genre`. Quote report numbers such as `"598"` so YAML reads them as strings. The citation style determines whether the number appears in the bibliography.
+
+The `author`, `editor`, and `translator` fields contain lists of names. Personal names use `family` and optional `given`, `suffix`, and particle fields; organizations use `literal`:
 
 ```yaml
 author:

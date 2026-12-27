@@ -72,6 +72,19 @@ describe("works cited rendering", () => {
     expect(html).toContain("Accessed 2 Sept. 2026");
   });
 
+  test("renders a report with a CSL number", async () => {
+    const { html } = await renderHtml(`<workscited>
+- id: jlarc-data-centers
+  type: report
+  title: Data Centers in Virginia
+  number: "598"
+</workscited>`);
+
+    expect(html).toContain('<section class="works-cited">');
+    expect(html).toContain("Data Centers in Virginia");
+    expect(html).toContain("no. 598");
+  });
+
   test("does not parse a tag inside a fenced code block", async () => {
     const { html } = await renderHtml(`\`\`\`markdown\n${validWorksCited}\n\`\`\``);
 
@@ -125,11 +138,12 @@ describe("works cited rendering", () => {
 });
 
 describe("works cited validation", () => {
-  test("accepts organization authors and literal dates", () => {
+  test("accepts organization authors, report numbers, and literal dates", () => {
     const result = parseWorksCited(`
 - id: who-report
   type: report
   title: Global Health Report
+  number: "007"
   author:
     - literal: World Health Organization
   issued:
@@ -138,6 +152,18 @@ describe("works cited validation", () => {
 
     expect(result.errors).toEqual([]);
     expect(result.entries).toHaveLength(1);
+    expect(result.entries[0]?.number).toBe("007");
+  });
+
+  test.each([598, "", "   ", null])("rejects invalid report number %j", (number) => {
+    const result = parseWorksCited(`
+- id: report
+  type: report
+  title: Annual Report
+  number: ${JSON.stringify(number)}
+`);
+
+    expect(result.errors).toEqual(["Entry 1.number must be a non-empty string."]);
   });
 
   test("reports duplicate IDs and malformed fields", () => {
